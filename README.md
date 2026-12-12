@@ -2,14 +2,14 @@
 
 Planifica y revisa cambios de software entre uno o varios repositorios. Permite que un agente prepare el plan, otro contraste sus decisiones y el usuario autorice una revisión concreta antes de implementar. Cada sesión retoma el trabajo desde archivos compartidos.
 
-**Versión 0.6.0** · [Licencia MIT](LICENSE) · [Instrucciones del agente](ceiba-orchestrator/SKILL.md)
+**Versión 0.7.0** · [Licencia MIT](LICENSE) · [Instrucciones del agente](ceiba-orchestrator/SKILL.md)
 
 ## Instalación
 
 Ejecuta estos comandos en Bash, Git Bash o WSL dentro del entorno que usa tu cliente. Necesitas Git para clonar el repositorio y acceso de lectura si es privado.
 
 ```bash
-git clone --branch v0.6.0 --depth 1 https://github.com/ceibacore/ceiba-skill.git
+git clone --branch v0.7.0 --depth 1 https://github.com/ceibacore/ceiba-skill.git
 cd ceiba-skill
 bash install.sh
 ```
