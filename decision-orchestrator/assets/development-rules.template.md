@@ -1,0 +1,38 @@
+# Development Rules — <Nombre del Proyecto>
+
+- Versión de reglas: 1.1
+- Vigencia: Obligatoria en todos los `repo-id` del sistema durante `PLAN`, `REVIEW`, `VALIDATE` e `IMPLEMENT`
+
+> Reglas operativas del ecosistema. Todo hallazgo o implementación que incumpla estas reglas debe marcarse como defecto de gravedad `alta` (o `crítica` si compromete producción/seguridad).
+
+## 1. Control de versiones (Git-Flow obligatorio por repositorio)
+
+- **Ramas permanentes (en cada `repo-id`):**
+  - `main`: código en producción; prohibido hacer push o commit directo.
+  - `develop`: rama de integración; prohibido hacer push o commit directo sin merge desde rama de trabajo.
+- **Ramas de trabajo:**
+  - Nuevas funcionalidades: `feature/<task-id>-<short-english-slug>` (creada desde `develop`, merge hacia `develop`). Si una tarea afecta múltiples repositorios, usar el mismo `<task-id>` en cada repositorio afectado.
+  - Correcciones de release: `release/<version>` (creada desde `develop`, merge hacia `main` y `develop`).
+  - Correcciones urgentes en producción: `hotfix/<task-id>-<short-english-slug>` (creada desde `main`, merge hacia `main` y `develop`).
+- **Commits:**
+  - Atómicos, verificables y redactados **estrictamente en inglés** siguiendo Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `refactor(scope): ...`, `docs(scope): ...`, `test(scope): ...`, `chore(scope): ...`).
+  - Nunca ejecutar `git commit`, `git merge` o `git push` sin autorización explícita del usuario.
+
+## 2. Idioma y nomenclatura (English-Only Codebase)
+
+- **Idioma obligatorio en todos los repositorios:** Todo código fuente, nombres de variables, funciones, métodos, clases, tipos, endpoints, tablas/columnas de base de datos, migraciones, pruebas, comentarios técnicos y **nombres de archivos y carpetas** deben escribirse **estrictamente en inglés**.
+- **Excepción única:** Textos visibles para el usuario final (UI copy, mensajes de error localizados o contenido de negocio) cuando el producto soporte español u otro idioma mediante archivos de localización o contenido explícito.
+- **Convenciones de nombres:**
+  - Archivos y carpetas: `kebab-case` (o la convención verificada del framework en `system-context.md`, siempre en inglés).
+  - Clases/Tipos: `PascalCase`; funciones/métodos/variables: `camelCase` o `snake_case` según lenguaje.
+
+## 3. Contratos entre sistemas, calidad y seguridad
+
+- Ningún repositorio consumidor puede depender de detalles internos no documentados de otro repositorio; toda integración debe respetar un contrato (`CTR-XXX`) en `system-context.md`.
+- Toda nueva funcionalidad o corrección debe incluir pruebas automatizadas verificables en el plan de implementación (incluyendo pruebas de contrato cuando cambie una API/evento).
+- Prohibido hardcodear secretos, llaves API, contraseñas o rutas locales absolutas.
+- Todo cambio de esquema de datos o contrato público requiere estrategia de migración/compatibilidad documentada antes de `IMPLEMENT`.
+
+## 4. Reglas adicionales del proyecto
+
+- <Agregar aquí reglas específicas del equipo o stack>
