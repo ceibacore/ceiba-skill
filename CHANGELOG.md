@@ -1,0 +1,14 @@
+# Historial de cambios
+
+## [0.5.0] - 2026-12-12
+
+### Añadido
+
+- Instalador Bash con detección de Codex, Claude Code, Gemini CLI y Kimi Code CLI.
+- Instalación por usuario o proyecto con protección de cambios locales.
+- Comandos de instalación por cliente y comprobación de carga.
+
+### Cambiado
+
+- Distribución de Decision Orchestrator como paquete Agent Skills con cuatro plantillas y dos referencias.
+- Reglas de revisión, aprobación y escritura coordinada entre agentes para el protocolo 0.4.
