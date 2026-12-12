@@ -1,11 +1,11 @@
 ---
-name: decision-orchestrator
+name: ceiba-orchestrator
 description: Inicializa contexto persistente de sistemas mono o multi-repositorio y reglas de desarrollo, planifica requerimientos antes de implementar, registra decisiones técnicas con referencias verificables por alcance y ejecuta auditorías, validaciones, consolidaciones e implementaciones aprobadas entre múltiples proveedores de IA. Usar para inicializar contexto, planificar, revisar, consolidar o implementar un plan aprobado; no para consultas casuales.
 metadata:
-  version: "0.5.0"
+  version: "0.7.0"
 ---
 
-# Decision Orchestrator
+# Ceiba Orchestrator
 
 El usuario elige proveedor, modelo y etapa. Para retomar el trabajo entre sesiones, usar los archivos compartidos y comprobar la revisión disponible.
 

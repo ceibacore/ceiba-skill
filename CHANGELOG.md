@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## [0.7.0] - 2026-12-12
+
+### Cambiado
+
+- Renombrada la skill a **Ceiba Orchestrator** (`ceiba-orchestrator`).
+- Actualizadas las rutas de instalación, instrucciones de carga y ejemplos.
+
 ## [0.6.0] - 2026-12-12
 
 ### Añadido
