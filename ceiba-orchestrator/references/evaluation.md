@@ -6,9 +6,9 @@ Elegir un requerimiento acotado (idealmente con impacto en contrato entre dos re
 
 ## Secuencia sugerida
 
-0. Inicialización (si no existe `project-context/`): «Usa decision-orchestrator en etapa INIT sobre este proyecto».
-1. Proveedor A: «Usa decision-orchestrator en etapa PLAN para FEAT-001: [requerimiento]. No implementes».
-2. Proveedor B, sesión independiente y mismos archivos: «Usa decision-orchestrator en REVIEW sobre FEAT-001. Audita decisiones, documentos, contratos inter-repo y cumplimiento de development-rules.md; agrega tu bloque sin modificar el historial ni el plan».
+0. Inicialización (si no existe `project-context/`): «Usa ceiba-orchestrator en etapa INIT sobre este proyecto».
+1. Proveedor A: «Usa ceiba-orchestrator en etapa PLAN para FEAT-001: [requerimiento]. No implementes».
+2. Proveedor B, sesión independiente y mismos archivos: «Usa ceiba-orchestrator en REVIEW sobre FEAT-001. Audita decisiones, documentos, contratos inter-repo y cumplimiento de development-rules.md; agrega tu bloque sin modificar el historial ni el plan».
 3. Proveedor C: «Ejecuta VALIDATE de FEAT-001. Contrasta decisiones y objeciones con evidencia; registra desacuerdos».
 4. Agente elegido: «Autorizo CONSOLIDATE de FEAT-001 con las correcciones respaldadas, preserva revisiones. No implementes».
 5. Usuario revisa la revisión resultante; si está conforme y sin bloqueos: «Apruebo FEAT-001 revisión [ID] y autorizo IMPLEMENT dentro del alcance acordado».

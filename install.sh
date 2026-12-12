@@ -5,7 +5,7 @@ usage() {
     echo "Uso: bash install.sh [auto|codex|copilot|claude|gemini|kimi|all] [--project RUTA]"
 }
 
-source_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/decision-orchestrator"
+source_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ceiba-orchestrator"
 client=${1:-auto}
 if (( $# )); then shift; fi
 root=${HOME:?}
@@ -38,8 +38,8 @@ for file in SKILL.md references/{protocol,evaluation}.md assets/{system-context,
 done
 
 targets=()
-if $shared; then targets+=("$root/.agents/skills/decision-orchestrator"); fi
-if $claude; then targets+=("$root/.claude/skills/decision-orchestrator"); fi
+if $shared; then targets+=("$root/.agents/skills/ceiba-orchestrator"); fi
+if $claude; then targets+=("$root/.claude/skills/ceiba-orchestrator"); fi
 
 for target in "${targets[@]}"; do
     if [[ -L $target ]] || { [[ -e $target ]] && ! diff -qr "$source_dir" "$target" >/dev/null; }; then

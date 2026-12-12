@@ -1,8 +1,8 @@
-# Ceiba Skill · Decision Orchestrator
+# Ceiba Skill · Ceiba Orchestrator
 
 Planifica y revisa cambios de software entre uno o varios repositorios. Permite que un agente prepare el plan, otro contraste sus decisiones y el usuario autorice una revisión concreta antes de implementar. Cada sesión retoma el trabajo desde archivos compartidos.
 
-**Versión 0.6.0** · [Licencia MIT](LICENSE) · [Instrucciones del agente](decision-orchestrator/SKILL.md)
+**Versión 0.6.0** · [Licencia MIT](LICENSE) · [Instrucciones del agente](ceiba-orchestrator/SKILL.md)
 
 ## Instalación
 
@@ -31,7 +31,7 @@ bash install.sh kimi
 Gemini CLI también permite instalar directamente desde la rama predeterminada de GitHub mediante su [instalador nativo](https://geminicli.com/docs/cli/skills/).
 
 ```bash
-gemini skills install https://github.com/ceibacore/ceiba-skill.git --path decision-orchestrator
+gemini skills install https://github.com/ceibacore/ceiba-skill.git --path ceiba-orchestrator
 ```
 
 Para habilitar ambas rutas en un proyecto existente, ejecuta `bash install.sh all --project "/ruta/al/proyecto"`. Kimi busca la carpeta del proyecto en la raíz Git. Usa `bash install.sh all` para instalar en ambas rutas personales.
@@ -44,13 +44,13 @@ Para habilitar ambas rutas en un proyecto existente, ejecuta `bash install.sh al
 | [Google Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.agents/skills/` | `~/.agents/skills/` |
 | [Moonshot Kimi Code CLI](https://moonshotai.github.io/kimi-code/en/customization/skills) | `.agents/skills/` | `~/.agents/skills/` |
 
-La instalación conserva copias idénticas y se detiene ante enlaces simbólicos o contenido diferente. Para actualizar, guarda la carpeta anterior fuera de la ruta de descubrimiento y ejecuta el instalador desde la nueva versión. Para desinstalar, mueve únicamente la carpeta `decision-orchestrator` fuera de la ruta correspondiente. Los clientes que comparten esa ruta perderán el acceso a la vez.
+La instalación conserva copias idénticas y se detiene ante enlaces simbólicos o contenido diferente. Para actualizar, guarda la carpeta anterior fuera de la ruta de descubrimiento y ejecuta el instalador desde la nueva versión. Para desinstalar, mueve únicamente la carpeta `ceiba-orchestrator` fuera de la ruta correspondiente. Los clientes que comparten esa ruta perderán el acceso a la vez.
 
 ### Comprobar la carga
 
-Abre una sesión nueva en un proyecto de prueba. Busca `decision-orchestrator` en el catálogo de skills del cliente. En Codex puedes escribir `$decision-orchestrator`, en Claude Code `/decision-orchestrator`, en Gemini CLI consultar `/skills list` y en Kimi Code CLI usar `/skill:decision-orchestrator`.
+Abre una sesión nueva en un proyecto de prueba. Busca `ceiba-orchestrator` en el catálogo de skills del cliente. En Codex puedes escribir `$ceiba-orchestrator`, en Claude Code `/ceiba-orchestrator`, en Gemini CLI consultar `/skills list` y en Kimi Code CLI usar `/skill:ceiba-orchestrator`.
 
-> Usa decision-orchestrator en modo de solo lectura. Lee references/protocol.md e indica qué cuatro documentos forman una revisión y cuándo se permite implementar.
+> Usa ceiba-orchestrator en modo de solo lectura. Lee references/protocol.md e indica qué cuatro documentos forman una revisión y cuándo se permite implementar.
 
 Comprueba que identifica requisitos, arquitectura, plan y criterios de aceptación, y exige una revisión consolidada aprobada por el usuario sin conflictos críticos o altos abiertos.
 
@@ -81,7 +81,7 @@ Un cambio material exige una nueva revisión y aprobación. Para evitar que dos 
 El paquete incluye los recursos necesarios para ejecutar el protocolo manualmente. El nombre de la carpeta coincide con el campo YAML `name`. El archivo de entrada distingue mayúsculas y minúsculas.
 
 ```text
-decision-orchestrator/
+ceiba-orchestrator/
 ├── SKILL.md
 ├── assets/
 │   ├── system-context.template.md
@@ -101,4 +101,4 @@ Las cuatro plantillas definen el contexto, las reglas, los documentos por tarea 
 - `features/FEAT-001/` contiene `requirements.md`, `architecture.md`, `implementation-plan.md`, `acceptance-criteria.md` y el historial acumulativo `decision-ledger.md`.
 - `features/FEAT-001/.revisions/r001/` conserva la revisión cuando hay cambios pendientes de commit. Al compartir archivos, incluye esta carpeta oculta y excluye secretos.
 
-**Verificación local.** Se revisaron el formato, las rutas internas y las plantillas. La tabla recoge compatibilidad documentada por los clientes. La activación efectiva y el cumplimiento del flujo deben probarse en cada cliente y versión. Consulta el [protocolo](decision-orchestrator/references/protocol.md) y los [casos de evaluación](decision-orchestrator/references/evaluation.md), que incluyen aprobación ausente, repositorio inaccesible y modificaciones concurrentes.
+**Verificación local.** Se revisaron el formato, las rutas internas y las plantillas. La tabla recoge compatibilidad documentada por los clientes. La activación efectiva y el cumplimiento del flujo deben probarse en cada cliente y versión. Consulta el [protocolo](ceiba-orchestrator/references/protocol.md) y los [casos de evaluación](ceiba-orchestrator/references/evaluation.md), que incluyen aprobación ausente, repositorio inaccesible y modificaciones concurrentes.
