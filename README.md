@@ -6,7 +6,34 @@ Planifica y revisa cambios de software entre uno o varios repositorios. Permite 
 
 ## Instalación
 
-Copia la carpeta completa `decision-orchestrator/` desde este repositorio. El cliente descubre la skill mediante `SKILL.md` y carga sus recursos cuando los necesita. La instalación depende del cliente que ejecuta el modelo.
+Ejecuta estos comandos en Bash, Git Bash o WSL dentro del entorno que usa tu cliente. Necesitas Git para clonar el repositorio y acceso de lectura si es privado.
+
+```bash
+git clone --branch v0.5.0 --depth 1 https://github.com/ceibacore/ceiba-skill.git
+cd ceiba-skill
+bash install.sh
+```
+
+El instalador busca `codex`, `claude`, `gemini` y `kimi` en el `PATH`. Copia el paquete una vez por destino. Si usas una aplicación de escritorio o el ejecutable está en otro entorno, indica el cliente manualmente.
+
+### Comandos por cliente
+
+Desde la raíz del clon, elige el comando correspondiente.
+
+```bash
+bash install.sh codex
+bash install.sh claude
+bash install.sh gemini
+bash install.sh kimi
+```
+
+Gemini CLI también permite instalar directamente desde la rama predeterminada de GitHub mediante su [instalador nativo](https://geminicli.com/docs/cli/skills/).
+
+```bash
+gemini skills install https://github.com/ceibacore/ceiba-skill.git --path decision-orchestrator
+```
+
+Para habilitar ambas rutas en un proyecto existente, ejecuta `bash install.sh all --project "/ruta/al/proyecto"`. Kimi busca la carpeta del proyecto en la raíz Git. Usa `bash install.sh all` para instalar en ambas rutas personales.
 
 | Cliente | En la raíz del proyecto | Para el usuario |
 | --- | --- | --- |
@@ -15,21 +42,7 @@ Copia la carpeta completa `decision-orchestrator/` desde este repositorio. El cl
 | [Google Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.agents/skills/` | `~/.agents/skills/` |
 | [Moonshot Kimi Code CLI](https://moonshotai.github.io/kimi-code/en/customization/skills) | `.agents/skills/` | `~/.agents/skills/` |
 
-Desde la raíz de este repositorio, ejecuta en Bash o WSL la instalación para tu usuario. Selecciona la carpeta correspondiente al entorno donde corre el cliente.
-
-```bash
-destino="$HOME/.agents/skills"
-# Para Claude Code, usa en su lugar la siguiente asignación
-# destino="$HOME/.claude/skills"
-mkdir -p "$destino"
-if [ -e "$destino/decision-orchestrator" ] || [ -L "$destino/decision-orchestrator" ]; then
-    echo "Ya existe una instalación. Revisa los cambios locales antes de actualizar."
-else
-    cp -R decision-orchestrator "$destino/"
-fi
-```
-
-Para instalar en un proyecto, cambia `destino` por la ruta absoluta a la carpeta indicada en la tabla. Kimi busca las skills del proyecto desde la raíz Git. Si usas los tres clientes que comparten `.agents/skills/`, basta una copia por entorno.
+La instalación conserva copias idénticas y se detiene ante enlaces simbólicos o contenido diferente. Para actualizar, guarda la carpeta anterior fuera de la ruta de descubrimiento y ejecuta el instalador desde la nueva versión. Para desinstalar, mueve únicamente la carpeta `decision-orchestrator` fuera de la ruta correspondiente. Los clientes que comparten esa ruta perderán el acceso a la vez.
 
 ### Comprobar la carga
 
