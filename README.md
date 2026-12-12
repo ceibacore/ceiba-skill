@@ -2,7 +2,7 @@
 
 Planifica y revisa cambios de software entre uno o varios repositorios. Permite que un agente prepare el plan, otro contraste sus decisiones y el usuario autorice una revisión concreta antes de implementar. Cada sesión retoma el trabajo desde archivos compartidos.
 
-**Versión 0.4.1** · [Licencia MIT](LICENSE) · [Instrucciones del agente](decision-orchestrator/SKILL.md)
+**Versión 0.5.0** · [Licencia MIT](LICENSE) · [Instrucciones del agente](decision-orchestrator/SKILL.md)
 
 ## Instalación
 

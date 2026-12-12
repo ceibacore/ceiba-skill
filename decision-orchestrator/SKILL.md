@@ -2,7 +2,7 @@
 name: decision-orchestrator
 description: Inicializa contexto persistente de sistemas mono o multi-repositorio y reglas de desarrollo, planifica requerimientos antes de implementar, registra decisiones técnicas con referencias verificables por alcance y ejecuta auditorías, validaciones, consolidaciones e implementaciones aprobadas entre múltiples proveedores de IA. Usar para inicializar contexto, planificar, revisar, consolidar o implementar un plan aprobado; no para consultas casuales.
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
 ---
 
 # Decision Orchestrator
