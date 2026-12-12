@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## [0.6.0] - 2026-12-12
+
+### Añadido
+
+- Opción `copilot` en el instalador para copiar la skill a `.agents/skills`.
+- Detección automática de Copilot en `auto` cuando el ejecutable está disponible en el `PATH`.
+
 ## [0.5.0] - 2026-12-12
 
 ### Añadido

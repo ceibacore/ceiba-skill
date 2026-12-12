@@ -2,19 +2,19 @@
 
 Planifica y revisa cambios de software entre uno o varios repositorios. Permite que un agente prepare el plan, otro contraste sus decisiones y el usuario autorice una revisión concreta antes de implementar. Cada sesión retoma el trabajo desde archivos compartidos.
 
-**Versión 0.5.0** · [Licencia MIT](LICENSE) · [Instrucciones del agente](decision-orchestrator/SKILL.md)
+**Versión 0.6.0** · [Licencia MIT](LICENSE) · [Instrucciones del agente](decision-orchestrator/SKILL.md)
 
 ## Instalación
 
 Ejecuta estos comandos en Bash, Git Bash o WSL dentro del entorno que usa tu cliente. Necesitas Git para clonar el repositorio y acceso de lectura si es privado.
 
 ```bash
-git clone --branch v0.5.0 --depth 1 https://github.com/ceibacore/ceiba-skill.git
+git clone --branch v0.6.0 --depth 1 https://github.com/ceibacore/ceiba-skill.git
 cd ceiba-skill
 bash install.sh
 ```
 
-El instalador busca `codex`, `claude`, `gemini` y `kimi` en el `PATH`. Copia el paquete una vez por destino. Si usas una aplicación de escritorio o el ejecutable está en otro entorno, indica el cliente manualmente.
+El instalador busca `codex`, `copilot`, `claude`, `gemini` y `kimi` en el `PATH`. Copia el paquete una vez por destino. Si usas una aplicación de escritorio o el ejecutable está en otro entorno, indica el cliente manualmente.
 
 ### Comandos por cliente
 
@@ -22,6 +22,7 @@ Desde la raíz del clon, elige el comando correspondiente.
 
 ```bash
 bash install.sh codex
+bash install.sh copilot
 bash install.sh claude
 bash install.sh gemini
 bash install.sh kimi
@@ -38,6 +39,7 @@ Para habilitar ambas rutas en un proyecto existente, ejecuta `bash install.sh al
 | Cliente | En la raíz del proyecto | Para el usuario |
 | --- | --- | --- |
 | [OpenAI Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | `~/.agents/skills/` |
+| GitHub Copilot | `.agents/skills/` | `~/.agents/skills/` |
 | [Anthropic Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` |
 | [Google Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.agents/skills/` | `~/.agents/skills/` |
 | [Moonshot Kimi Code CLI](https://moonshotai.github.io/kimi-code/en/customization/skills) | `.agents/skills/` | `~/.agents/skills/` |

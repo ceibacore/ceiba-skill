@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Uso: bash install.sh [auto|codex|claude|gemini|kimi|all] [--project RUTA]"
+    echo "Uso: bash install.sh [auto|codex|copilot|claude|gemini|kimi|all] [--project RUTA]"
 }
 
 source_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/decision-orchestrator"
@@ -19,7 +19,7 @@ shared=false
 claude=false
 case "$client" in
     auto)
-        for name in codex gemini kimi; do
+        for name in codex copilot gemini kimi; do
             if command -v "$name" >/dev/null; then shared=true; fi
         done
         if command -v claude >/dev/null; then claude=true; fi
@@ -27,7 +27,7 @@ case "$client" in
             echo "Sin clientes detectados en PATH. Indica un cliente o usa all." >&2
             exit 1
         fi ;;
-    codex|gemini|kimi) shared=true ;;
+    codex|copilot|gemini|kimi) shared=true ;;
     claude) claude=true ;;
     all) shared=true; claude=true ;;
     *) usage >&2; exit 2 ;;
