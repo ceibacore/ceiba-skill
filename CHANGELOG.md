@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## [0.9.0] - 2026-12-15
+
+### Cambiado
+
+- Regla de nombres de plugins de Moodle: el componente no lleva guion bajo dentro del nombre
+  (`block_ceibadashboard`) y la carpeta local se llama igual que el repositorio `moodle-<componente>`.
+
 ## [0.8.0] - 2026-12-15
 
 ### Añadido
