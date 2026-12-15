@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## [0.8.0] - 2026-12-15
+
+### Añadido
+
+- Regla de nombres en la plantilla de reglas de desarrollo: los repositorios de plugins de Moodle se llaman
+  `moodle-<componente>` y el componente es el nombre que instala Moodle.
+
 ## [0.7.0] - 2026-12-12
 
 ### Cambiado

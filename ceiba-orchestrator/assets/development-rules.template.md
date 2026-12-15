@@ -25,6 +25,7 @@
 - **Convenciones de nombres:**
   - Archivos y carpetas: `kebab-case` (o la convención verificada del framework en `system-context.md`, siempre en inglés).
   - Clases/Tipos: `PascalCase`; funciones/métodos/variables: `camelCase` o `snake_case` según lenguaje.
+  - Plugins de Moodle: el repositorio de git se llama `moodle-<componente>` (p. ej. `moodle-mod_ceibaratings`) para identificarlo como plugin de Moodle; el componente es el nombre que Moodle instala (`mod_ceibaratings`, en `version.php`). Todo repositorio de plugin de Moodle empieza por `moodle-`; nunca se confunden ambos nombres.
 
 ## 3. Contratos entre sistemas, calidad y seguridad
 
