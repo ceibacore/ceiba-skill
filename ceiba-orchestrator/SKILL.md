@@ -2,7 +2,7 @@
 name: ceiba-orchestrator
 description: Inicializa contexto persistente de sistemas mono o multi-repositorio y reglas de desarrollo, planifica requerimientos antes de implementar, registra decisiones técnicas con referencias verificables por alcance y ejecuta auditorías, validaciones, consolidaciones e implementaciones aprobadas entre múltiples proveedores de IA. Usar para inicializar contexto, planificar, revisar, consolidar o implementar un plan aprobado; no para consultas casuales.
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # Ceiba Orchestrator
