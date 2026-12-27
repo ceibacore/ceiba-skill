@@ -1,6 +1,6 @@
 # Development Rules — <Nombre del Proyecto>
 
-- Versión de reglas: 1.1
+- Versión de reglas: 1.2
 - Vigencia: Obligatoria en todos los `repo-id` del sistema durante `PLAN`, `REVIEW`, `VALIDATE` e `IMPLEMENT`
 
 > Reglas operativas del ecosistema. Todo hallazgo o implementación que incumpla estas reglas debe marcarse como defecto de gravedad `alta` (o `crítica` si compromete producción/seguridad).
@@ -14,6 +14,11 @@
   - Nuevas funcionalidades: `feature/<task-id>-<short-english-slug>` (creada desde `develop`, merge hacia `develop`). Si una tarea afecta múltiples repositorios, usar el mismo `<task-id>` en cada repositorio afectado.
   - Correcciones de release: `release/<version>` (creada desde `develop`, merge hacia `main` y `develop`).
   - Correcciones urgentes en producción: `hotfix/<task-id>-<short-english-slug>` (creada desde `main`, merge hacia `main` y `develop`).
+- **Cierre de ciclo (obligatorio):**
+  - Una rama se cierra cuando su motivo se cumple: se integra, se verifica con `git merge-base --is-ancestor` y se borran la rama local, la remota y su worktree. Lo mismo aplica a las subsesiones de agentes: entregado y verificado el resultado, se archivan.
+  - Quien abre es responsable de cerrar. La tarea no está terminada mientras quede algo abierto sin motivo declarado.
+  - Nunca borrar con trabajo sin integrar, cambios sin commit o una sesión activa; las ramas descartadas requieren confirmación del usuario.
+  - Ramas permanentes adicionales que no se cierran: <ninguna o lista>.
 - **Commits:**
   - Atómicos, verificables y redactados **estrictamente en inglés** siguiendo Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `refactor(scope): ...`, `docs(scope): ...`, `test(scope): ...`, `chore(scope): ...`).
   - Nunca ejecutar `git commit`, `git merge` o `git push` sin autorización explícita del usuario.

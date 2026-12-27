@@ -1,5 +1,13 @@
 # Historial de cambios
 
+## [0.10.0] - 2026-12-27
+
+### Añadido
+
+- Regla de cierre de ciclo: toda rama, worktree o subsesión se cierra cuando se cumple el motivo por el que se abrió.
+  Incluye el procedimiento de cierre en el protocolo, la regla en la plantilla de reglas de desarrollo y su
+  comprobación al terminar `IMPLEMENT` y en la validación final.
+
 ## [0.9.0] - 2026-12-15
 
 ### Cambiado
