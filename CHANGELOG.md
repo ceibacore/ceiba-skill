@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## [0.11.0] - 2026-12-27
+
+### Añadido
+
+- Regla de documentación aprobada: la aprobación del usuario autoriza su commit y su push inmediatos, con búsqueda de
+  secretos, solo los archivos del documento y comprobación en el remoto. No se aplica a código, releases ni tags.
+
 ## [0.10.0] - 2026-12-27
 
 ### Añadido
