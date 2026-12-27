@@ -1,4 +1,4 @@
-# Protocolo v0.5
+# Protocolo v0.6
 
 ## 1. Contexto persistente del sistema (`project-context/`)
 
@@ -29,7 +29,7 @@ Utilizar rutas existentes indicadas por el usuario en vez de duplicar documentos
 
 - Cada intervención tiene ID `BLK-0001`, `BLK-0002`… y cada decisión `DEC-0001`, `DEC-0002`… único y secuencial dentro de la tarea. Registrar fecha ISO 8601 (si disponible), proveedor, modelo, rol y procedencia de identidad (`runtime | declarada por usuario | desconocida`).
 - Toda referencia documental incluye `ruta :: encabezado :: revisión`.
-- **Regla anti-paradoja en Git sin commit:** Nunca usar `HEAD` para archivos modificados o no comprometidos, y nunca ejecutar `git commit` sin autorización explícita. Si existen cambios sin commit en el árbol de trabajo (por ejemplo, entre `PLAN` y `REVIEW`), el agente **debe** guardar un snapshot en `.revisions/<revision-id>/` con los cuatro documentos vigentes de la tarea, sin incluir el registro acumulativo ni snapshots anteriores. Conservar también la revisión del contexto global mediante commit o copia en el snapshot. No reutilizar IDs ni sobrescribir snapshots. Registrar hashes SHA-256 para archivos de código inspeccionados para que el siguiente proveedor tenga una referencia exacta y verificable.
+- **Regla anti-paradoja en Git sin commit:** Nunca usar `HEAD` para archivos modificados o no comprometidos, y nunca ejecutar `git commit` sin autorización explícita (la aprobación de un documento autoriza su commit y su push, ver sección 9). Si existen cambios sin commit en el árbol de trabajo (por ejemplo, entre `PLAN` y `REVIEW`), el agente **debe** guardar un snapshot en `.revisions/<revision-id>/` con los cuatro documentos vigentes de la tarea, sin incluir el registro acumulativo ni snapshots anteriores. Conservar también la revisión del contexto global mediante commit o copia en el snapshot. No reutilizar IDs ni sobrescribir snapshots. Registrar hashes SHA-256 para archivos de código inspeccionados para que el siguiente proveedor tenga una referencia exacta y verificable.
 
 Un solo responsable serializa los cambios a documentos, snapshots y registro. En una auditoría de solo lectura, solicitar una revisión conservada si aún no existe.
 
@@ -105,3 +105,22 @@ Las ramas, worktrees y subsesiones que sobreviven a su motivo confunden a agente
 **Excepciones:** las ramas permanentes (`main`, `develop` y las que declare `development-rules.md`) no se cierran.
 
 **Al terminar cada tarea:** listar ramas y worktrees de los repositorios tocados (`git branch -a`, `git worktree list`) y declarar en la entrega lo cerrado y lo que queda abierto con su motivo.
+
+## 9. Documentación aprobada: commit y push automáticos
+
+Un documento que solo existe en un disco se puede perder. La aprobación del usuario sobre un documento autoriza también guardarlo y publicarlo.
+
+**Qué incluye:** planes, requisitos, arquitectura, criterios, registros de decisiones, snapshots de `.revisions/`, contexto del sistema, reglas de desarrollo y registros de cierre o publicación de una tarea ya aprobada.
+
+**Qué no incluye:** código de producto, configuración, releases, tags y ramas permanentes de otros repositorios. Tampoco los borradores: se pueden guardar en una rama, pero no se fusionan como aprobados.
+
+**Procedimiento:**
+
+1. Comprobar que el repositorio remoto es el previsto para documentación y que es privado si el contenido es interno.
+2. Buscar secretos y datos privados. Si aparece alguno, no publicar y avisar.
+3. Añadir solo los archivos del documento aprobado, por ruta. Nunca `git add -A` si hay cambios de otras personas o sesiones.
+4. Hacer commit en una rama por git-flow, con el ID de la tarea, fusionarla a `develop` y hacer push de `develop`, sin `--force`.
+5. Comprobar en el remoto que los archivos están (`git ls-tree -r origin/develop -- <ruta>`) y cerrar la rama según la sección 8.
+6. Declarar en la entrega el commit publicado. Si el push falla, decirlo y dejar el commit local; nunca darlo por publicado.
+
+**Al empezar y al terminar cada intervención:** revisar `git status` del repositorio de documentación. Si hay documentos aprobados sin commit, publicarlos; si no consta su aprobación, reportarlos al usuario.

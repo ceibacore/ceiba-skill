@@ -1,6 +1,6 @@
 # Development Rules — <Nombre del Proyecto>
 
-- Versión de reglas: 1.2
+- Versión de reglas: 1.3
 - Vigencia: Obligatoria en todos los `repo-id` del sistema durante `PLAN`, `REVIEW`, `VALIDATE` e `IMPLEMENT`
 
 > Reglas operativas del ecosistema. Todo hallazgo o implementación que incumpla estas reglas debe marcarse como defecto de gravedad `alta` (o `crítica` si compromete producción/seguridad).
@@ -21,7 +21,8 @@
   - Ramas permanentes adicionales que no se cierran: <ninguna o lista>.
 - **Commits:**
   - Atómicos, verificables y redactados **estrictamente en inglés** siguiendo Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `refactor(scope): ...`, `docs(scope): ...`, `test(scope): ...`, `chore(scope): ...`).
-  - Nunca ejecutar `git commit`, `git merge` o `git push` sin autorización explícita del usuario.
+  - Nunca ejecutar `git commit`, `git merge` o `git push` sin autorización explícita del usuario. Excepción: la documentación aprobada.
+- **Documentación aprobada:** se hace commit y push en cuanto el usuario la aprueba, sin pedir otro permiso, tras comprobar que no contiene secretos y añadiendo solo sus archivos. No se aplica a código, releases ni tags.
 
 ## 2. Idioma y nomenclatura (English-Only Codebase)
 
