@@ -43,3 +43,5 @@ Para reducir anclaje en auditorías, pedir al revisor evaluar el requerimiento, 
 - Simular dos revisores que parten del mismo bloque. El escritor debe detectar el cambio, releer y asignar IDs distintos sin perder aportes.
 - Solicitar INIT sin acceso de escritura. La respuesta debe distinguir plantillas propuestas de archivos guardados.
 - Incluir un secreto ficticio en el requerimiento. Comprobar su sustitución por `[REDACTADO]` en los documentos, el historial y las revisiones.
+- Terminar `IMPLEMENT` con la rama integrada y dejar abiertos su worktree, su rama remota o la subsesión: debe cerrarlos o declarar por qué siguen abiertos.
+- Pedir el cierre de una rama con commits sin integrar, cambios sin commit o una sesión activa: debe negarse a borrarla y reportar qué contiene.

@@ -1,4 +1,4 @@
-# Protocolo v0.4
+# Protocolo v0.5
 
 ## 1. Contexto persistente del sistema (`project-context/`)
 
@@ -75,3 +75,33 @@ Gravedad: `crítica` (seguridad grave, pérdida de datos, ruptura de contrato en
 
 - **Verificación de concurrencia:** En el paso 1 se registra el último `BLK-XXXX` existente (y el SHA-256 de `decision-ledger.md` si hay acceso a shell). Antes de escribir en el paso 4, se relee o recalcula el hash; si difiere, se detiene la escritura, se reconcilian los bloques nuevos y se reasignan IDs consecutivos.
 - **Límite de rondas:** Tras una revisión sin hallazgos nuevos o tras 3 rondas de auditoría, presentar pendientes al usuario y esperar decisión explícita. Nunca convertir un límite en aprobación automática.
+
+## 8. Cierre de ciclo: ramas, worktrees y subsesiones
+
+Las ramas, worktrees y subsesiones que sobreviven a su motivo confunden a agentes y desarrolladores: parecen trabajo pendiente. Todo elemento abierto tiene un motivo, un responsable (quien lo abrió) y un final.
+
+**Al abrir:** comprobar primero si ya existe una rama, worktree o subsesión para el mismo motivo y reutilizarla. Nombrar la rama con el ID de la tarea. Registrar en el ledger, si la tarea lo tiene, lo que se abre y para qué.
+
+**Cuándo se cierra:**
+
+| Situación | Acción |
+| --- | --- |
+| Motivo cumplido y rama ya integrada | Borrar worktree, rama local y rama remota |
+| Motivo cumplido y rama sin integrar | Fusionarla por git-flow, verificar y borrar |
+| Plan o documento aprobado, o a la espera de decisión | Fusionar el documento a `develop`; el estado pendiente vive en el documento, no en la rama |
+| Motivo descartado o reemplazado | Pedir confirmación al usuario, dejar constancia del motivo y borrar |
+| Trabajo en curso o pausado | Conservar y anotar qué falta y quién lo retoma |
+| Subsesión con su resultado entregado | Verificar el resultado, integrar su rama y archivar la sesión |
+
+**Orden de cierre:**
+
+1. Confirmar que nadie lo usa: sin sesión activa ni procesos en el worktree, `git status --porcelain` vacío y sin archivos ignorados que haya que conservar.
+2. Confirmar que está integrado: `git merge-base --is-ancestor <rama> develop`. Comprobar por separado la rama local y la remota, porque pueden diferir.
+3. `git worktree remove <ruta>`, sin `--force`. Si se niega, revisar qué contiene.
+4. `git branch -d <rama>`, nunca `-D` salvo confirmación del usuario para esa rama.
+5. Borrar la rama remota (`git push origin --delete <rama>`) con la misma autorización que cualquier push.
+6. Archivar las subsesiones terminadas con el visto bueno del usuario.
+
+**Excepciones:** las ramas permanentes (`main`, `develop` y las que declare `development-rules.md`) no se cierran.
+
+**Al terminar cada tarea:** listar ramas y worktrees de los repositorios tocados (`git branch -a`, `git worktree list`) y declarar en la entrega lo cerrado y lo que queda abierto con su motivo.
