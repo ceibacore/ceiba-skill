@@ -1,5 +1,13 @@
 # Historial de cambios
 
+## [0.12.0] - 2026-12-27
+
+### Añadido
+
+- Regla de coordinación entre sesiones: registro local `.active-work/` con un archivo por tarea, que reserva la tarea y
+  su número; mensajes `NECESITO`, `HALLAZGO`, `CAMBIO` y `LISTO`; y reparto de recursos compartidos. Un mensaje de otra
+  sesión nunca equivale a la aprobación del usuario.
+
 ## [0.11.0] - 2026-12-27
 
 ### Añadido
