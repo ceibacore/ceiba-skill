@@ -186,3 +186,11 @@ Si dos sesiones chocan, sigue la que reservó primero, salvo que el usuario deci
 
 - No hacer el trabajo ajeno ni una versión provisional en los mismos archivos. Si no queda nada independiente, marcar `EN ESPERA`, registrar `BLOCKED` en el ledger e informar al usuario de qué se espera y de quién.
 - Anotar en `Recursos`, antes de usarlos, el release de un repositorio, una base de pruebas, un puerto o la copia de trabajo compartida, y liberarlos al terminar. Un solo release por repositorio a la vez.
+
+## 11. Operaciones fuera de la interfaz
+
+Al crear o cambiar datos por comando, script, cargador o seeder en lugar de la pantalla normal (cuentas, organizaciones, compras), dejar el mismo estado que dejaría esa pantalla.
+
+- **Antes:** leer el flujo completo en el código, incluidos los controles de acceso que consultan su resultado (asistente, verificación, aceptación, permisos). Llamar solo a la acción central suele omitir el avance de los pasos.
+- **Durante:** cerrar cada paso con los métodos del propio sistema y solo si su efecto existe de verdad. Marcar como hecho algo que falta es un defecto.
+- **Antes de entregar accesos:** entrar con cada rol hasta su pantalla de destino. Comprobar la contraseña o el estado del registro no basta. Si no se puede probar, decirlo al usuario.
