@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## [0.13.0] - 2026-12-29
+
+### Añadido
+
+- Regla de operaciones fuera de la interfaz: quien crea datos por comando, script, cargador o seeder deja el mismo estado
+  que la pantalla normal, incluido el asistente de alta, y entra con cada rol antes de entregar accesos.
+
 ## [0.12.0] - 2026-12-27
 
 ### Añadido

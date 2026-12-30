@@ -1,6 +1,6 @@
 # Development Rules — <Nombre del Proyecto>
 
-- Versión de reglas: 1.4
+- Versión de reglas: 1.5
 - Vigencia: Obligatoria en todos los `repo-id` del sistema durante `PLAN`, `REVIEW`, `VALIDATE` e `IMPLEMENT`
 
 > Reglas operativas del ecosistema. Todo hallazgo o implementación que incumpla estas reglas debe marcarse como defecto de gravedad `alta` (o `crítica` si compromete producción/seguridad).
@@ -40,6 +40,7 @@
 - Ningún repositorio consumidor puede depender de detalles internos no documentados de otro repositorio; toda integración debe respetar un contrato (`CTR-XXX`) en `system-context.md`.
 - Toda nueva funcionalidad o corrección debe incluir pruebas automatizadas verificables en el plan de implementación (incluyendo pruebas de contrato cuando cambie una API/evento).
 - Prohibido hardcodear secretos, llaves API, contraseñas o rutas locales absolutas.
+- Los datos creados por comando, script, cargador o seeder dejan el mismo estado que la pantalla normal, incluido el asistente de alta. Antes de entregar accesos se entra con cada rol hasta su pantalla de destino.
 - Todo cambio de esquema de datos o contrato público requiere estrategia de migración/compatibilidad documentada antes de `IMPLEMENT`.
 
 ## 4. Reglas adicionales del proyecto
